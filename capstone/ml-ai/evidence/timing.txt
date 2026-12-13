@@ -1,0 +1,28 @@
+# Criterion 3: answer time (2026-12-13 16:58 UTC)
+Measured from the VM straight to the ml-infer Service address (10.43.22.86:9290).
+
+$ curl -s -X POST http://10.43.22.86:9290/predict -H 'Content-Type: application/json' -d '{"title":"Handheld scanner at Depot 4 will not sync"}' | jq
+{
+  "advisory": true,
+  "category": "Devices",
+  "confidence": {
+    "category": 0.952,
+    "severity": 0.553
+  },
+  "model_version": "v1",
+  "severity": "High"
+}
+
+$ 10 runs of: curl -s -o /dev/null -w "%{time_total}\n" -X POST http://10.43.22.86:9290/predict ... -d '{"title":"VPN down for the whole depot"}'
+0.001673
+0.001450
+0.001351
+0.001339
+0.001307
+0.001312
+0.001671
+0.001302
+0.001375
+0.001367
+
+slowest 0.0017 s, average 0.0014 s over 10 runs, target under 0.5 s -> PASS

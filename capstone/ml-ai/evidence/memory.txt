@@ -1,0 +1,17 @@
+# Criterion 5: memory of every pod I added (2026-12-13 16:58 UTC)
+Pods added by this track: ml-infer (the blocked-client test pod ran only for the NetworkPolicy check, 64Mi limit, and was deleted).
+
+$ kubectl get pods -l app=ml-infer -o custom-columns=...
+POD                         MEM_REQUEST   MEM_LIMIT   CPU_REQUEST   CPU_LIMIT
+ml-infer-856d8c7464-t6lj6   128Mi         256Mi       50m           500m
+
+Total memory limits added: 256Mi of the 512Mi budget -> PASS
+
+$ kubectl top pod -l app=ml-infer
+NAME                        CPU(cores)   MEMORY(bytes)   
+ml-infer-856d8c7464-t6lj6   15m          94Mi            
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            13Gi       1.8Gi       9.4Gi        27Mi       2.5Gi        11Gi
+Swap:          4.0Gi          0B       4.0Gi

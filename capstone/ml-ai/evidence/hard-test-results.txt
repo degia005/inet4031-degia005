@@ -1,0 +1,67 @@
+Hard test set: 20 hand-written titles with wording the generator never uses
+
+- Wireless keeps cutting out in the break room
+    category Access (0.52) WRONG, expected Network | severity High (0.55) WRONG, expected Medium
+- Entire site lost its uplink and nobody can get online
+    category Network (0.25) | severity Critical (0.96)
+- Slow internet makes the manifest page time out
+    category Shipments (0.59) WRONG, expected Network | severity Medium (0.76)
+- Handheld battery dies after about an hour
+    category Devices (0.70) | severity Low (0.58) WRONG, expected Medium
+- Thermal printer jammed and outbound labels are stuck for every lane
+    category Devices (0.83) | severity Critical (0.59)
+- Monitor on the dispatch desk flickers a little
+    category Network (0.28) WRONG, expected Devices | severity High (0.39) WRONG, expected Low
+- Can't print packing slips anywhere in the building
+    category Access (0.53) WRONG, expected Devices | severity Critical (0.47)
+- Scanner can't reach the wireless at Dock 2
+    category Devices (0.74) | severity Critical (0.64) WRONG, expected High
+- Locked out after too many sign-in attempts
+    category Access (0.90) | severity Medium (0.32) WRONG, expected High
+- New hire needs a badge set up next week
+    category Access (0.64) | severity Medium (0.77) WRONG, expected Low
+- Single sign-on broken for the entire company
+    category Access (0.38) | severity High (0.55) WRONG, expected Critical
+- Quick question about changing my password
+    category Access (0.88) | severity Low (0.90)
+- Box truck won't start this morning
+    category Vehicles (0.92) | severity Medium (0.43) WRONG, expected High
+- Refrigerated trailer temperature alarm going off on route
+    category Vehicles (0.98) | severity High (0.62)
+- Tire pressure light came on in van 12
+    category Vehicles (0.68) | severity High (0.51) WRONG, expected Medium
+- Forklift hydraulics leaking so it got pulled from service
+    category Vehicles (0.99) | severity Low (0.53) WRONG, expected High
+- Customer says their freight never showed up
+    category Network (0.27) WRONG, expected Shipments | severity Medium (0.79) WRONG, expected High
+- Bill of lading has the wrong zip code
+    category Access (0.71) WRONG, expected Shipments | severity Medium (0.54) WRONG, expected Low
+- Every outbound load is delayed and carriers can't pick up
+    category Network (0.26) WRONG, expected Shipments | severity Critical (0.58)
+- Pickup window keeps getting missed at the cross-dock
+    category Shipments (0.84) | severity High (0.59) WRONG, expected Medium
+
+category accuracy on the hard set: 13/20 = 0.65
+severity accuracy on the hard set: 7/20 = 0.35
+
+20 wrong suggestion(s):
+  'Wireless keeps cutting out in the break room': category said Access (0.52), expected Network
+  'Wireless keeps cutting out in the break room': severity said High (0.55), expected Medium
+  'Slow internet makes the manifest page time out': category said Shipments (0.59), expected Network
+  'Handheld battery dies after about an hour': severity said Low (0.58), expected Medium
+  'Monitor on the dispatch desk flickers a little': category said Network (0.28), expected Devices
+  'Monitor on the dispatch desk flickers a little': severity said High (0.39), expected Low
+  "Can't print packing slips anywhere in the building": category said Access (0.53), expected Devices
+  "Scanner can't reach the wireless at Dock 2": severity said Critical (0.64), expected High
+  'Locked out after too many sign-in attempts': severity said Medium (0.32), expected High
+  'New hire needs a badge set up next week': severity said Medium (0.77), expected Low
+  'Single sign-on broken for the entire company': severity said High (0.55), expected Critical
+  "Box truck won't start this morning": severity said Medium (0.43), expected High
+  'Tire pressure light came on in van 12': severity said High (0.51), expected Medium
+  'Forklift hydraulics leaking so it got pulled from service': severity said Low (0.53), expected High
+  'Customer says their freight never showed up': category said Network (0.27), expected Shipments
+  'Customer says their freight never showed up': severity said Medium (0.79), expected High
+  'Bill of lading has the wrong zip code': category said Access (0.71), expected Shipments
+  'Bill of lading has the wrong zip code': severity said Medium (0.54), expected Low
+  "Every outbound load is delayed and carriers can't pick up": category said Network (0.26), expected Shipments
+  'Pickup window keeps getting missed at the cross-dock': severity said High (0.59), expected Medium

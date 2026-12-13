@@ -1,0 +1,46 @@
+# Criterion 3: ml-infer Deployment with memory requests and limits (2026-12-13 16:58 UTC)
+$ kubectl describe deploy ml-infer
+Name:                   ml-infer
+Namespace:              default
+CreationTimestamp:      Sun, 13 Dec 2026 10:57:44 -0600
+Labels:                 app=ml-infer
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=ml-infer
+Replicas:               1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=ml-infer
+  Containers:
+   ml-infer:
+    Image:      docker.io/library/ml-ai-infer:v1
+    Port:       5001/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     500m
+      memory:  256Mi
+    Requests:
+      cpu:         50m
+      memory:      128Mi
+    Readiness:     exec [python -c import urllib.request; urllib.request.urlopen('http://localhost:5001/health')] delay=5s timeout=5s period=10s successThreshold=1 failureThreshold=3
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   ml-infer-856d8c7464 (1/1 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  58s   deployment-controller  Scaled up replica set ml-infer-856d8c7464 from 0 to 1
+
+$ kubectl get pods -l app=ml-infer -o wide
+NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE    NOMINATED NODE   READINESS GATES
+ml-infer-856d8c7464-t6lj6   1/1     Running   0          59s   10.42.0.24   daned   <none>           <none>
