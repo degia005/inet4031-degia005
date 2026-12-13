@@ -1,48 +1,64 @@
-# ML & AI Track: Architecture (Week 11 draft)
+# ML & AI Track: Architecture
 
 ## The problem in my own words
 
-Priya's six Support Desk agents read every new ticket by hand and guess how urgent it is, because a ticket only has a title and a status. So a serious incident can sit unread behind ten routine ones, and that's what has been hurting Dana's customer promises. Done, for me, means a small service that suggests a category and a severity (with a confidence) from the title, that is measured against a dumb baseline, and that runs in my k3s cluster behind its own NetworkPolicy. It's advice for a person, never an automatic action.
+Priya's six Support Desk agents read every new ticket by hand and guess how urgent it is, because a ticket only has a title and a status. So a serious incident can sit unread behind ten routine ones. Done, for me, means a small service that suggests a category and a severity (with a confidence) from the title, that beats a dumb baseline, and that runs in my k3s cluster behind its own NetworkPolicy. It's advice for a person, never an automatic action.
 
-## Data decision: labels live in files, not in the database
-
-I'm keeping the labeled data in `capstone/ml-ai/data/incidents.csv` instead of adding `category` and `severity` columns to the `tickets` table, at least for now. A few reasons:
-
-- The training data has to be synthetic (Elena's rule), so I'd rather keep it completely separate from the live `tickets` table instead of mixing fake rows into the app's database.
-- No schema change has to go through `db.tf` and the deploy pipeline this week, so the app and the database stay exactly as they were after Week 10.
-- The file can be rebuilt any time from the seed (`generate_data.py --seed 4031`), and the same seed gives the same file byte for byte.
-
-If I end up having the app call the service when a ticket is created (the Make It Yours idea), that's when I'd add the columns.
-
-## How the labels are made
-
-All rows are made up by `generate_data.py`. Nothing comes from real people, customers, or a downloaded dataset.
-
-- **Category (5):** Network, Devices, Access, Vehicles, Shipments. The category is whatever the title is mainly about (wifi or a VPN is Network, a handheld scanner is Devices, a badge reader is Access, and so on).
-- **Severity (4):** Low, Medium, High, Critical, picked from the problem words in the title ("question" or "minor typo" is Low, "is slow" is Medium, "won't connect" is High, "down for the whole depot" is Critical). Most incidents aren't emergencies, so Critical is only about 10%.
-- **Making it harder on purpose:** about 12% of titles also mention a second subject ("..., maybe the wifi too"), and about 7% of rows get a changed category and 7% a changed severity, because real people mislabel tickets too.
-- Default size is 6,000 rows over 90 days, with more incidents during day shifts.
-
-Because I wrote the rules, a high test score mostly tells me the model learned my rules. It does not prove it would work on real Harborlight incidents. In Week 13 I plan to add a harder test set with wording the model never saw.
-
-## Model
-
-- 80/20 train/test split, stratified by severity, `random_state=4031`. The 20% test rows are never used for training.
-- Baseline: `DummyClassifier(strategy="most_frequent")`, one per target.
-- Model: `TfidfVectorizer(ngram_range=(1, 2), min_df=2)` + `LogisticRegression`, one pipeline per target, saved with joblib to `models/`.
-- Results go to `metrics.json` (accuracy and macro F1 for the baseline and the model, plus the dataset hash).
-
-## Planned layout (Week 12)
+## Diagram
 
 ```mermaid
 flowchart LR
-  laptop[My PC] -- "ssh -p 2222 / port-forward 9290" --> vm
-  subgraph vm[Ubuntu VM: single-node k3s]
+  pc[My PC] -- "wsl -d Ubuntu-26.04" --> vm
+  subgraph vm[Ubuntu 26.04 in WSL2, single-node k3s]
     web[web pod, app=web] --> db[(db pod, tickets)]
-    web -. "allowed by NetworkPolicy" .-> infer[ml-infer pod, app=ml-infer]
-    other[any other pod] -. blocked .-x infer
+    web -- "allowed, TCP 5001" --> infer[ml-infer pod, app=ml-infer]
+    other[any other pod] -. "blocked" .-x infer
   end
-  repo[GitHub master] -- "Deploy gate + deploy.sh" --> vm
+  gh[GitHub master] -- "Deploy gate, then week-7/deploy.sh" --> vm
 ```
 
-The inference service will be a small Flask app that loads both models once at startup, built as `ml-ai-infer:v1`, imported into k3s, and deployed through `week-5/ml-infer.tf` with memory requests and limits and a NetworkPolicy that only lets `app: web` in.
+`ml-infer` runs the `ml-ai-infer:v1` image (built from `service/`, imported into k3s). The Deployment, the Service (port 9290 to 5001) and the NetworkPolicy are all in `week-5/ml-infer.tf`, so they go through a pull request, the Deploy gate and `deploy.sh` like everything else.
+
+## Data decision: labels live in files, not in the database
+
+The labeled data is in `data/incidents.csv` instead of new columns in the `tickets` table. The training data has to be fake, so I kept it away from the real table, nothing in `db.tf` had to change, and the file comes back byte for byte from `generate_data.py --seed 4031`.
+
+## How the labels are made
+
+- **Category (5):** Network, Devices, Access, Vehicles, Shipments, based on what the title is about (wifi is Network, a scanner is Devices, a badge reader is Access, a forklift is Vehicles, a manifest is Shipments).
+- **Severity (4):** Low, Medium, High, Critical, based on the problem words ("question" is Low, "is slow" is Medium, "won't connect" is High, "down for the whole depot" is Critical).
+- To make it harder, about 12% of titles mention a second subject and about 7% of rows get a wrong label on purpose, since real people mislabel tickets too.
+
+## Model
+
+TF-IDF plus logistic regression, one model per target, on an 80/20 split with `random_state=4031`, compared to a baseline that always guesses the most common label. Severity accuracy is 0.956 against 0.334 for the baseline. On 20 titles I wrote with new wording (`data/hard-test.csv`), it gets the category right on 13 of 20 (0.65) and the severity on 7 of 20 (0.35), so the big number mostly shows it learned my templates.
+
+## Request and response
+
+```text
+POST /predict  {"title": "Handheld scanner at Depot 4 will not sync"}
+-> {"category": "...", "severity": "...", "confidence": {"category": 0.9, "severity": 0.8}, "advisory": true, "model_version": "v1"}
+GET /health    -> {"status": "ok", "model_version": "v1"}
+```
+
+An empty title gets HTTP 400. The models load once at startup, so answers are fast (slowest of 10 runs: 1.7 ms).
+
+## Who can call it
+
+The NetworkPolicy `ml-infer-clients` only lets pods labeled `app: web` in, on TCP 5001. My cluster has no default-deny, so without it any pod could call the service. The test pod `blocked-client` times out and the web pod still gets an answer (`evidence/netpol-blocked.txt`). Traffic from the node itself isn't filtered, since k3s lets the node through, so the blocked test has to run from a pod. The readiness probe runs inside the container, so the policy can't block it.
+
+## Memory and image
+
+`ml-infer` requests 128Mi and is limited to 256Mi, and it's the only pod I added, so that's 256Mi of the 512Mi budget. Running, it uses about 94Mi. The image is 578 MB, from `python:3.14-slim` with only the packages in `requirements.txt`, running as user 10001.
+
+## One wrong prediction and what I learned
+
+"Forklift hydraulics leaking so it got pulled from service" comes back as Vehicles, which is right, but Low severity at only 0.53 confidence, when by my rules it's High. It knows "forklift" but it never saw "hydraulics" or "pulled from service", so it guessed. What I took from it is that the model learned my wording, not what actually makes something urgent, and the bad case is exactly this one, a real problem marked Low. That's why the answer shows the confidence and is advisory only. If I kept going I'd add more wording to the generator and retrain as `v2`.
+
+## What I changed and why
+
+- Added the inference service as its own pod instead of changing the app, so the Week 4 to 10 stack runs the same as before.
+- Put it in OpenTofu (`week-5/ml-infer.tf`) with the same hardening as `web.tf`, so the security scan in the gate checks it.
+- Added a NetworkPolicy so only web can call it.
+- Kept the labels in a CSV instead of changing the database.
+- Didn't wire the app to call it yet, since it's only right on about a third of new severities.
