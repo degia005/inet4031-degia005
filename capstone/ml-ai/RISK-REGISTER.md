@@ -28,17 +28,19 @@ A risk only counts as remediated once its controls show Pass in [CONTROL-MATRIX.
 
 | ID | What I did about it | Controls | Likelihood | Impact | Score | Treatment | Status |
 |---|---|---|---|---|---|---|---|
-| R1 | Every answer comes with a confidence and is marked advisory, the model is scored next to a baseline, and one wrong prediction gets written up with the service so nobody thinks it's always right | C03, C04, C19 | 3 | 3 | 9 Medium | Reduce | Partly done. Metrics and baseline are in, the advisory field ships with the service |
+| R1 | Every answer comes with a confidence and is marked advisory, the model is scored next to a baseline, and one wrong prediction is written up so nobody thinks it's always right | C03, C04, C19 | 3 | 3 | 9 Medium | Reduce | Done. The wrong prediction is in `evidence/wrong-prediction.txt` |
 | R2 | All data comes from my generator with a fixed seed, the hash is checked on every evidence run, and the file is scanned for contact details | C01, C02 | 1 | 5 | 5 Low | Reduce | Done |
-| R3 | The generator adds mixed titles and noisy labels on purpose, the baseline sits next to the model, and a harder test set with wording it never saw shows where not to trust it. The data can be rebuilt and the model retrained from the seed | C03, C04 | 4 | 2 | 8 Medium | Accept, and keep the impact down | Accepted. The harder test set gets added with the service |
-| R4 | A NetworkPolicy that only lets `app: web` reach ml-infer, plus a saved test of another pod getting blocked | C17 | 1 | 3 | 3 Low | Reduce | Open until the service is deployed |
-| R5 | ml-infer gets a 128Mi request and a 256Mi limit, my additions stay under 512Mi, and the gate fails any container without limits | C10, C14, C16 | 2 | 2 | 4 Low | Reduce | Open until the service is deployed |
+| R3 | The generator adds mixed titles and noisy labels on purpose, the baseline sits next to the model, and a harder test set with wording it never saw shows where not to trust it. The data can be rebuilt and the model retrained from the seed | C03, C04 | 4 | 2 | 8 Medium | Accept, and keep the impact down | Accepted. The harder test set is `data/hard-test.csv`, results in `evidence/hard-test-results.txt` |
+| R4 | A NetworkPolicy that only lets `app: web` reach ml-infer, plus a saved test of another pod getting blocked | C17 | 1 | 3 | 3 Low | Reduce | Done. The blocked-pod test is in `evidence/netpol-blocked.txt` |
+| R5 | ml-infer gets a 128Mi request and a 256Mi limit, my additions stay under 512Mi, and the gate fails any container without limits | C10, C14, C16 | 2 | 2 | 4 Low | Reduce | Done |
 | R6 | Secret files are in `.gitignore` and were never committed, the service doesn't need any keys, and the evidence script scans tracked files for key patterns | C05, C07, C08 | 1 | 5 | 5 Low | Reduce | Done |
 | R7 | master only changes through a pull request that passes the gate, and the deploy script waits for the gate and stops if a plan would delete or replace anything | C09, C10, C11 | 1 | 5 | 5 Low | Reduce | Done |
-| R8 | web and db-exporter run as non-root with no privilege escalation, and ml-infer will too. db still starts as root because of the postgres image | C12, C13, C18, C20 | 2 | 4 | 8 Medium | Reduce, and accept the db part for now | Partly done. The db part is accepted |
-| R9 | Everything is in git, each week's README has its rebuild steps, the database has a backup and a restore script, and the evidence script runs on a fresh clone | C01, C06, and the Environment Checkpoint in every evidence run | 2 | 3 | 6 Low | Reduce | In progress |
+| R8 | web and db-exporter run as non-root with no privilege escalation, and so does ml-infer. db still starts as root because of the postgres image | C12, C13, C18, C20 | 2 | 4 | 8 Medium | Reduce, and accept the db part for now | Done for web, db-exporter and ml-infer. The db part is accepted |
+| R9 | Everything is in git, each week's README has its rebuild steps, the database has a backup and a restore script, and the evidence script runs on a fresh clone | C01, C06, and the Environment Checkpoint in every evidence run | 2 | 3 | 6 Low | Reduce | Done. Rebuilt on WSL2, see [REBUILD-GAPS.md](REBUILD-GAPS.md) |
 
 After: 0 High, 3 Medium, 6 Low. Scores add up to 53.
+
+As of evidence run `run-20261213-170115`, every control these risks lean on passes, except C20, which is the accepted part of R8.
 
 ## Notes
 
