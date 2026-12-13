@@ -1,0 +1,4 @@
+# Only the service code and the two models go into the image.
+*
+!service/
+!models/

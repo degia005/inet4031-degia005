@@ -1,0 +1,25 @@
+# Test pod for the NetworkPolicy check. It isn't app=web, so it should be blocked.
+#   kubectl apply -f capstone/ml-ai/k8s/blocked-client.yaml
+#   kubectl exec blocked-client -- wget -T 5 -qO- http://ml-infer:9290/health
+#   kubectl delete pod blocked-client
+apiVersion: v1
+kind: Pod
+metadata:
+  name: blocked-client
+  labels:
+    app: blocked-client
+spec:
+  restartPolicy: Never
+  containers:
+    - name: client
+      image: busybox
+      command: ["sleep", "3600"]
+      securityContext:
+        allowPrivilegeEscalation: false
+      resources:
+        requests:
+          cpu: "10m"
+          memory: "16Mi"
+        limits:
+          cpu: "100m"
+          memory: "64Mi"
