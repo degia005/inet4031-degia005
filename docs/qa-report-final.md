@@ -5,8 +5,8 @@
 | **Section** | Local VM |
 | **Test author(s)** | Dane DeGiacomo |
 | **Tester** | Dane DeGiacomo (Local VM: author and tester) |
-| **Commit tested** | `git rev-parse --short HEAD` = 37a8206 |
-| **Dates** | Cases written: 2026-11-22 Cases run: TC-01 to TC-03 on 2026-11-22, the rest in Weeks 12 and 13 |
+| **Commit tested** | `git rev-parse --short HEAD` = 819c856 |
+| **Dates** | Cases written: 2026-11-22 Cases run: TC-01 to TC-03 on 2026-11-22, TC-04 to TC-06 on 2026-12-13, TC-07 on the rebuilt VM |
 
 ## How to use this report
 
@@ -71,9 +71,9 @@
 | Preconditions | `ml-ai-infer:v1` imported into k3s and deployed through `week-5/` |
 | Steps (exact commands) | From inside the VM, `curl -s -o /dev/null -w "%{time_total}\n"` a POST with a title to the service 10 times, plus one full response with `jq` |
 | Expected (written before running) | JSON with `category`, `severity`, and `confidence`; every one of the 10 timings under 0.5 s |
-| Actual (output or evidence path) | `evidence/timing.txt` (Week 12) |
-| Status | [ ] Pass [ ] Fail [ ] Blocked |
-| Run on | Original VM: ____ Rebuilt VM: ____ |
+| Actual (output or evidence path) | `capstone/ml-ai/evidence/timing.txt`: JSON with category, severity, confidence and advisory true; 10 runs, slowest 0.002 s |
+| Status | [x] Pass [ ] Fail [ ] Blocked |
+| Run on | Original VM: 2026-12-13 Rebuilt VM: ____ |
 | Notes | |
 
 ### TC-05: A pod that isn't allowed gets blocked
@@ -85,9 +85,9 @@
 | Preconditions | NetworkPolicy selecting `app: ml-infer` is deployed |
 | Steps (exact commands) | Apply the memory-limited `blocked-client` pod, `kubectl exec blocked-client -- wget -T 5 -qO- http://<service>:<port>/health`, save output, delete the pod |
 | Expected (written before running) | The request times out; a request from the `web` pod still gets an answer |
-| Actual (output or evidence path) | `evidence/netpol-blocked.txt` (Week 12/13) |
-| Status | [ ] Pass [ ] Fail [ ] Blocked |
-| Run on | Original VM: ____ Rebuilt VM: ____ |
+| Actual (output or evidence path) | `capstone/ml-ai/evidence/netpol-blocked.txt`: blocked-client timed out, web still got an answer |
+| Status | [x] Pass [ ] Fail [ ] Blocked |
+| Run on | Original VM: 2026-12-13 Rebuilt VM: ____ |
 | Notes | |
 
 ### TC-06: Memory and image size stay inside the budget
@@ -99,9 +99,9 @@
 | Preconditions | Service deployed |
 | Steps (exact commands) | `kubectl describe deploy ml-infer`, add up memory limits of every pod I added; `docker image ls ml-ai-infer:v1` |
 | Expected (written before running) | Added memory limits under 512Mi combined; image under 600 MB |
-| Actual (output or evidence path) | `evidence/memory.txt`, `evidence/image-size.txt` (Week 12/13) |
-| Status | [ ] Pass [ ] Fail [ ] Blocked |
-| Run on | Original VM: ____ Rebuilt VM: ____ |
+| Actual (output or evidence path) | `capstone/ml-ai/evidence/memory.txt`: ml-infer is the only pod I added, limit 256Mi of 512Mi; `evidence/image-size.txt`: 578 MB of 600 |
+| Status | [x] Pass [ ] Fail [ ] Blocked |
+| Run on | Original VM: 2026-12-13 Rebuilt VM: ____ |
 | Notes | |
 
 ### TC-07: Rebuild proof of life
