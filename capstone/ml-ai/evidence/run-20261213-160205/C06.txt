@@ -1,0 +1,8 @@
+# C06: Python packages are pinned to exact versions
+# Test: Every line in requirements.txt uses ==
+# Run: 2026-12-13 16:02:06 UTC on DaneD
+
+packages in capstone/ml-ai/requirements.txt: 14
+lines without an exact == version: none
+
+RESULT: Pass

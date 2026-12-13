@@ -1,0 +1,7 @@
+# C16: ml-infer has memory requests and limits, and my additions stay under 512Mi
+# Test: Add up the memory limits in week-5/ml-infer.tf
+# Run: 2026-12-13 16:02:07 UTC on DaneD
+
+week-5/ml-infer.tf doesn't exist yet, the inference service hasn't been added to this branch
+
+RESULT: Fail

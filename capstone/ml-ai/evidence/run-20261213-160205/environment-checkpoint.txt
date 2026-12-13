@@ -1,0 +1,11 @@
+# Environment Checkpoint, 2026-12-13 16:02 UTC, DaneD
+
+kubectl can't reach the cluster on this machine right now, so the cluster commands were skipped.
+
+$ tail -5 ~/deploy.log
+(no deploy log on this machine yet)
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            13Gi       826Mi        11Gi       4.2Mi       1.5Gi        12Gi
+Swap:          4.0Gi          0B       4.0Gi

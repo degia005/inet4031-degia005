@@ -1,0 +1,31 @@
+# C14: Every Deployment has CPU and memory requests and limits
+# Test: Check every Deployment file in week-5
+# Run: 2026-12-13 16:02:07 UTC on DaneD
+
+$ grep -nE requests = \{|limits = \{|cpu +=|memory += week-5/db.tf
+10:      requests = {
+75:            requests = {
+76:              cpu    = "100m"
+77:              memory = "128Mi"
+79:            limits = {
+80:              cpu    = "500m"
+81:              memory = "512Mi"
+
+$ grep -nE requests = \{|limits = \{|cpu +=|memory += week-5/exporter.tf
+44:            requests = {
+45:              cpu    = "10m"
+46:              memory = "32Mi"
+48:            limits = {
+49:              cpu    = "100m"
+50:              memory = "128Mi"
+
+$ grep -nE requests = \{|limits = \{|cpu +=|memory += week-5/web.tf
+44:            requests = {
+45:              cpu    = "50m"
+46:              memory = "64Mi"
+48:            limits = {
+49:              cpu    = "500m"
+50:              memory = "256Mi"
+
+
+RESULT: Pass

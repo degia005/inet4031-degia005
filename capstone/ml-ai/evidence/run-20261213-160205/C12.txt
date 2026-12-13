@@ -1,0 +1,12 @@
+# C12: web and db-exporter run as a non-root user
+# Test: Check the OpenTofu files, and the live web pod when the cluster is up
+# Run: 2026-12-13 16:02:07 UTC on DaneD
+
+$ grep -nE run_as_non_root|run_as_user week-5/web.tf
+21:          run_as_non_root = true
+22:          run_as_user     = "10001"
+$ grep -nE run_as_non_root|run_as_user week-5/exporter.tf
+22:          run_as_non_root = true
+23:          run_as_user     = "65534"
+
+RESULT: Pass

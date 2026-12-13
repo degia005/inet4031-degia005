@@ -1,0 +1,7 @@
+# C19: Every suggestion is marked advisory, a person makes the call
+# Test: Check the service code for the advisory field
+# Run: 2026-12-13 16:02:07 UTC on DaneD
+
+capstone/ml-ai/service/app.py doesn't exist yet, the inference service hasn't been added to this branch
+
+RESULT: Fail

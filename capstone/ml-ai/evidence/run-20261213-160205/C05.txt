@@ -1,0 +1,17 @@
+# C05: No paid APIs, no API keys, no downloaded models
+# Test: Look for hosted AI packages in requirements.txt, scan tracked files for key patterns, check both model files are under 5 MB
+# Run: 2026-12-13 16:02:06 UTC on DaneD
+
+$ look for hosted AI or deep learning packages in capstone/ml-ai/requirements.txt
+none found
+
+$ git grep for key patterns (AWS keys, sk- keys, GitHub tokens, private keys) in tracked files
+none found
+
+$ ls -l capstone/ml-ai/models
+total 152
+-rw-r--r-- 1 daned daned 79556 Dec  9 16:54 category.joblib
+-rw-r--r-- 1 daned daned 69916 Dec  9 16:54 severity.joblib
+model files over 5 MB: none
+
+RESULT: Pass

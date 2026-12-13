@@ -1,0 +1,15 @@
+# C09: master only changes through a pull request that passes the required checks
+# Test: Ask GitHub for the repo's rulesets
+# Run: 2026-12-13 16:02:06 UTC on DaneD
+
+$ gh api repos/degia005/inet4031-degia005/rulesets
+protect-master active 26085489
+
+$ gh api repos/degia005/inet4031-degia005/rulesets/26085489   (rule types and the required checks)
+pull_request
+required_status_checks
+  required check: tofu fmt and validate
+  required check: render the Prometheus chart
+  required check: security scan
+
+RESULT: Pass

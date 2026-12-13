@@ -1,0 +1,13 @@
+# C01: Training data is synthetic and only comes from my generator with a fixed seed
+# Test: Run the generator twice with seed 4031 and compare both hashes to the committed file
+# Run: 2026-12-13 16:02:05 UTC on DaneD
+
+$ python3 capstone/ml-ai/generate_data.py --seed 4031 --out /tmp/tmp.2r1Z648A1Z/run1.csv
+wrote 6000 rows to /tmp/tmp.2r1Z648A1Z/run1.csv (seed 4031)
+$ python3 capstone/ml-ai/generate_data.py --seed 4031 --out /tmp/tmp.2r1Z648A1Z/run2.csv
+wrote 6000 rows to /tmp/tmp.2r1Z648A1Z/run2.csv (seed 4031)
+run 1:     22613f90a7f773f83cc60daaeb485101b0f6bdd56f57e48c8a6708d462a52965
+run 2:     22613f90a7f773f83cc60daaeb485101b0f6bdd56f57e48c8a6708d462a52965
+committed: 22613f90a7f773f83cc60daaeb485101b0f6bdd56f57e48c8a6708d462a52965
+
+RESULT: Pass
