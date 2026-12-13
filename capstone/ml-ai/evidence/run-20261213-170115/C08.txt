@@ -1,0 +1,9 @@
+# C08: No secret file was ever committed
+# Test: Search every commit for a tfvars, tfstate or .env file being added
+# Run: 2026-12-13 17:01:15 UTC on DaneD
+
+$ git log --all --diff-filter=A --name-only, looking for tfvars, tfstate and .env files
+none ever committed
+commits checked: 65
+
+RESULT: Pass

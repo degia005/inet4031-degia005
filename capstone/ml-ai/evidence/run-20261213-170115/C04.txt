@@ -1,0 +1,10 @@
+# C04: Severity accuracy is at least 0.80 and beats the baseline
+# Test: Read the severity numbers in metrics.json
+# Run: 2026-12-13 17:01:15 UTC on DaneD
+
+$ read the severity numbers in capstone/ml-ai/metrics.json
+severity accuracy: 0.9558
+target:            0.8
+baseline:          0.3342 (always says Medium)
+
+RESULT: Pass

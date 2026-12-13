@@ -1,0 +1,12 @@
+# C07: Secret files are ignored by git and not tracked
+# Test: Check .gitignore and git ls-files
+# Run: 2026-12-13 17:01:15 UTC on DaneD
+
+.gitignore has week-5/terraform.tfvars
+.gitignore has week-5/*.tfstate
+.gitignore has week-4/.env
+
+$ git ls-files, looking for tfvars, tfstate and .env files
+none tracked
+
+RESULT: Pass

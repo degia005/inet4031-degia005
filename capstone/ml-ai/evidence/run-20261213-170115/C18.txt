@@ -1,0 +1,21 @@
+# C18: The inference image runs as a non-root user and is under 600 MB
+# Test: Check the Dockerfile and the saved docker image ls output
+# Run: 2026-12-13 17:01:16 UTC on DaneD
+
+$ grep -nE ^FROM|^USER capstone/ml-ai/service/Dockerfile
+4:FROM python:3.14-slim
+17:USER 10001:10001
+
+== capstone/ml-ai/evidence/image-size.txt
+# Criterion 5: image size (2026-12-13 16:58 UTC)
+$ docker image ls ml-ai-infer:v1
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+ml-ai-infer:v1   bb0afb78103f        578MB          136MB        
+
+$ docker image inspect -f '{{.Size}}' ml-ai-infer:v1
+578468352 bytes = 578 MB, limit 600 MB -> PASS
+
+$ sudo k3s crictl images | grep ml-ai-infer
+docker.io/library/ml-ai-infer                            v1                      6c093c04405b0       136MB
+
+RESULT: Pass
