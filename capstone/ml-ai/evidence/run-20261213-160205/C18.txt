@@ -1,0 +1,7 @@
+# C18: The inference image runs as a non-root user and is under 600 MB
+# Test: Check the Dockerfile and the saved docker image ls output
+# Run: 2026-12-13 16:02:07 UTC on DaneD
+
+capstone/ml-ai/service/Dockerfile doesn't exist yet, the inference service hasn't been added to this branch
+
+RESULT: Fail

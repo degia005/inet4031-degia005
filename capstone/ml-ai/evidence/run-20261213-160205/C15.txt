@@ -1,0 +1,14 @@
+# C15: Only web and db-exporter can connect to the database
+# Test: Check week-5/network.tf, and the live policy when the cluster is up
+# Run: 2026-12-13 16:02:07 UTC on DaneD
+
+$ grep -nE name +=|match_labels|policy_types|port +=|protocol week-5/network.tf
+4:    name = "db-clients"
+9:      match_labels = { app = "db" }
+12:    policy_types = ["Ingress"]
+17:          match_labels = { app = "web" }
+23:          match_labels = { app = "db-exporter" }
+28:        port     = "5432"
+29:        protocol = "TCP"
+
+RESULT: Pass

@@ -1,0 +1,7 @@
+# C17: Only web pods can reach ml-infer, any other pod is blocked
+# Test: Check the NetworkPolicy in week-5/ml-infer.tf and the saved blocked-pod test
+# Run: 2026-12-13 16:02:07 UTC on DaneD
+
+week-5/ml-infer.tf doesn't exist yet, the inference service hasn't been added to this branch
+
+RESULT: Fail
