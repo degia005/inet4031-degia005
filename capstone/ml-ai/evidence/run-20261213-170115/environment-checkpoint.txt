@@ -1,0 +1,47 @@
+# Environment Checkpoint, 2026-12-13 17:01 UTC, DaneD
+
+$ kubectl get nodes
+NAME    STATUS   ROLES           AGE   VERSION
+daned   Ready    control-plane   36m   v1.37.3+k3s1
+
+$ kubectl get pods -A
+NAMESPACE     NAME                                             READY   STATUS      RESTARTS      AGE
+default       db-6568d59f85-f7rsd                              1/1     Running     0             35m
+default       db-exporter-79c48f9f55-4d9rj                     1/1     Running     0             35m
+default       ml-infer-856d8c7464-t6lj6                        1/1     Running     0             3m33s
+default       web-767fb6d6c4-2drnv                             1/1     Running     0             35m
+kube-system   coredns-b665f9f77-kmfd5                          1/1     Running     0             36m
+kube-system   helm-install-gateway-api-crd-vn4xc               0/1     Completed   0             36m
+kube-system   helm-install-traefik-crd-6sf55                   0/1     Completed   0             36m
+kube-system   helm-install-traefik-jhb5b                       0/1     Completed   1 (36m ago)   36m
+kube-system   local-path-provisioner-56c6584955-ghhqq          1/1     Running     0             36m
+kube-system   metrics-server-7ff696777f-dq62v                  1/1     Running     0             36m
+kube-system   svclb-traefik-1b91acde-wtpx6                     2/2     Running     0             36m
+kube-system   traefik-587fc9b5d6-prd5t                         1/1     Running     0             36m
+monitoring    prometheus-kube-state-metrics-54dc6d7965-f45kc   1/1     Running     0             15m
+monitoring    prometheus-prometheus-node-exporter-r7r45        1/1     Running     0             15m
+monitoring    prometheus-server-85cfcc4c7b-zmlmn               2/2     Running     0             15m
+
+$ kubectl get networkpolicy
+NAME               POD-SELECTOR   AGE
+db-clients         app=db         35m
+ml-infer-clients   app=ml-infer   3m33s
+
+$ curl -s http://10.43.148.179:8080/health
+{"status":"ok"}
+
+
+$ ./week-10/sql.sh
+tickets: 3
+
+$ tail -5 ~/deploy.log
+2026-12-13 10:54:01 up to date at 66f5c48
+2026-12-13 10:56:01 up to date at 66f5c48
+2026-12-13 10:58:01 another deploy is running, skipping
+2026-12-13 11:00:02 new commit f791b65 on origin/master
+2026-12-13 11:00:02 WAITING: the gate is still running (in_progress null)
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            13Gi       2.0Gi       8.9Gi        27Mi       2.8Gi        11Gi
+Swap:          4.0Gi          0B       4.0Gi

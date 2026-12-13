@@ -1,0 +1,10 @@
+# C10: A security scan runs on every pull request
+# Test: Check the Deploy gate workflow for the Checkov scan and its rules
+# Run: 2026-12-13 17:01:16 UTC on DaneD
+
+$ grep -nE pull_request|name: security scan|POLICY:|checkov  .github/workflows/deploy-gate.yml
+7:  pull_request:
+62:    name: security scan
+67:      POLICY: CKV_K8S_10,CKV_K8S_11,CKV_K8S_12,CKV_K8S_13,CKV_K8S_16,CKV_K8S_20
+
+RESULT: Pass

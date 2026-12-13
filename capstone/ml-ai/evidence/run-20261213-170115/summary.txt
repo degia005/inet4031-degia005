@@ -1,0 +1,26 @@
+# Evidence run run-20261213-170115
+# 2026-12-13 17:01 UTC on DaneD, commit 694cc31 on week11-kickoff
+# cluster reachable: yes
+
+C01  Pass                Training data is synthetic and only comes from my generator with a fixed seed
+C02  Pass                The dataset only has the five columns the model needs and no contact details
+C03  Pass                The model is scored on a held-out test set, next to a baseline
+C04  Pass                Severity accuracy is at least 0.80 and beats the baseline
+C05  Pass                No paid APIs, no API keys, no downloaded models
+C06  Pass                Python packages are pinned to exact versions
+C07  Pass                Secret files are ignored by git and not tracked
+C08  Pass                No secret file was ever committed
+C09  Pass                master only changes through a pull request that passes the required checks
+C10  Pass                A security scan runs on every pull request
+C11  Pass                The deploy waits for the gate and stops if a plan would delete or replace anything
+C12  Pass                web and db-exporter run as a non-root user
+C13  Pass                web and db-exporter can't escalate privileges and drop every capability
+C14  Pass                Every Deployment has CPU and memory requests and limits
+C15  Pass                Only web and db-exporter can connect to the database
+C16  Pass                ml-infer has memory requests and limits, and my additions stay under 512Mi
+C17  Pass                Only web pods can reach ml-infer, any other pod is blocked
+C18  Pass                The inference image runs as a non-root user and is under 600 MB
+C19  Pass                Every suggestion is marked advisory, a person makes the call
+C20  Accepted Risk (R8)  The database container runs as a non-root user
+
+Pass 19, Fail 0, Accepted Risk 1, out of 20 controls. Took 3 seconds.

@@ -1,0 +1,11 @@
+# C11: The deploy waits for the gate and stops if a plan would delete or replace anything
+# Test: Check week-7/deploy.sh for both guards
+# Run: 2026-12-13 17:01:16 UTC on DaneD
+
+$ grep -nE completed success|BLOCKED|will be destroyed week-7/deploy.sh
+53:  "completed success")
+59:    log "BLOCKED: the gate finished as ${gate#completed } for ${NEW:0:7}. A new commit that passes, or a re-run on GitHub, unblocks it."
+101:destroys="$(cd week-5 && tofu show -no-color "$PLAN" | grep -cE 'will be destroyed|must be replaced' || true)"
+103:  log "BLOCKED: this plan would delete or replace $destroys resource(s), so a person has to approve it."
+
+RESULT: Pass

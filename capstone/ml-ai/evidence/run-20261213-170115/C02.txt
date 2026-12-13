@@ -1,0 +1,10 @@
+# C02: The dataset only has the five columns the model needs and no contact details
+# Test: Check the header and scan every row for email addresses and phone numbers
+# Run: 2026-12-13 17:01:15 UTC on DaneD
+
+columns: id,title,category,severity,created_at
+rows:    6000
+rows with an email address: 0
+rows with a phone number:   0
+
+RESULT: Pass

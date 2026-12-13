@@ -1,0 +1,27 @@
+# Rebuild proof of life, from ~/rebuild.log on DaneD, 2026-12-13 17:01 UTC
+# Made by: bash capstone/ml-ai/rebuild/fresh-vm.sh (step 15 and the end of the log)
+
+== 15. Proof of life (capstone guide REBUILD.md, ML & AI row) ==
+wrote 6000 rows to /tmp/rebuild-incidents.csv (seed 4031)
+22613f90a7f773f83cc60daaeb485101b0f6bdd56f57e48c8a6708d462a52965  /tmp/rebuild-incidents.csv
+22613f90a7f773f83cc60daaeb485101b0f6bdd56f57e48c8a6708d462a52965  data/incidents.csv
+ok same seed, same dataset
+category Pipeline
+severity Pipeline
+ok both models load
+{
+  "advisory": true,
+  "category": "Devices",
+  "confidence": {
+    "category": 0.952,
+    "severity": 0.553
+  },
+  "model_version": "v1",
+  "severity": "High"
+}
+ok one request returned a category, a severity and a confidence
+
+== Done ==
+Proof of life passed on DaneD at 2026-12-13 17:01 UTC.
+Close Ubuntu and open it again, so the docker group and KUBECONFIG apply to your shell.
+The full log is in ~/rebuild.log.

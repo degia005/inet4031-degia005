@@ -1,0 +1,13 @@
+# Tool versions on DaneD, 2026-12-13 17:01 UTC
+
+OS: Ubuntu 26.04.1 LTS
+python3: Python 3.14.4
+git: git version 2.53.0
+docker: Docker version 29.10.1, build c48360f
+kubectl: Client Version: v1.37.3+k3s1
+tofu: OpenTofu v1.13.11
+helm: v4.3.3+gcd79a89
+gh: gh version 2.46.0 (2025-12-13 Ubuntu 2.46.0-4)
+jq: jq-1.8.1
+curl: curl 8.18.0
+ml-ai-venv: Python 3.14.4 scikit-learn 1.9.1 numpy 2.5.5 scipy 1.18.1 joblib 1.6.0 flask 3.1.3

@@ -1,0 +1,8 @@
+# C20: The database container runs as a non-root user
+# Test: Check week-5/db.tf
+# Run: 2026-12-13 17:01:16 UTC on DaneD
+
+$ grep -n run_as_non_root week-5/db.tf
+(not set. The postgres:16 container starts as root and its entrypoint switches to the postgres user)
+
+RESULT: Accepted Risk (R8)

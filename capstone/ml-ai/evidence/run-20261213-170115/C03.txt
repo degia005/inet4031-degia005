@@ -1,0 +1,12 @@
+# C03: The model is scored on a held-out test set, next to a baseline
+# Test: Read metrics.json: train and test add up to every row, the dataset hash matches the file, baseline and model are both there
+# Run: 2026-12-13 17:01:15 UTC on DaneD
+
+$ read capstone/ml-ai/metrics.json and compare its dataset hash to capstone/ml-ai/data/incidents.csv
+rows 6000 train 4800 test 1200 test_size 0.2
+dataset hash in metrics.json: 22613f90a7f773f83cc60daaeb485101b0f6bdd56f57e48c8a6708d462a52965
+dataset hash of the file:     22613f90a7f773f83cc60daaeb485101b0f6bdd56f57e48c8a6708d462a52965
+category: baseline accuracy 0.2075 macro F1 0.0687, model accuracy 0.905 macro F1 0.9049
+severity: baseline accuracy 0.3342 macro F1 0.1252, model accuracy 0.9558 macro F1 0.9575
+
+RESULT: Pass

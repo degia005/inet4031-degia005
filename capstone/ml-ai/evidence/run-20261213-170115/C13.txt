@@ -1,0 +1,12 @@
+# C13: web and db-exporter can't escalate privileges and drop every capability
+# Test: Check the OpenTofu files
+# Run: 2026-12-13 17:01:16 UTC on DaneD
+
+$ grep -nE allow_privilege_escalation|drop += week-5/web.tf
+36:            allow_privilege_escalation = false
+39:              drop = ["ALL"]
+$ grep -nE allow_privilege_escalation|drop += week-5/exporter.tf
+36:            allow_privilege_escalation = false
+39:              drop = ["ALL"]
+
+RESULT: Pass

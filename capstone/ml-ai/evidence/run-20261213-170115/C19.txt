@@ -1,0 +1,8 @@
+# C19: Every suggestion is marked advisory, a person makes the call
+# Test: Check the service code for the advisory field
+# Run: 2026-12-13 17:01:16 UTC on DaneD
+
+$ grep -n advisory capstone/ml-ai/service/app.py
+48:    answer["advisory"] = True
+
+RESULT: Pass
