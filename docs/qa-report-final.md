@@ -110,10 +110,10 @@
 |---|---|
 | Criterion | Rebuild |
 | Type | Rebuild |
-| Preconditions | Fresh VirtualBox VM, repo cloned, README followed |
+| Preconditions | Fresh Ubuntu 26.04 in WSL2 (not VirtualBox, see `capstone/ml-ai/REBUILD-GAPS.md`), repo cloned, README followed |
 | Steps (exact commands) | Regenerate the dataset and compare `sha256sum`, load both models, send one request to the service |
 | Expected (written before running) | Hash matches TC-02, the models load, one request returns a category, a severity, and a confidence |
-| Actual (output or evidence path) | Week 13 |
-| Status | [ ] Pass [ ] Fail [ ] Blocked |
-| Run on | Original VM: n/a Rebuilt VM: ____ |
+| Actual (output or evidence path) | `capstone/ml-ai/evidence/rebuild-proof-of-life.txt`: same hash, both models load, one request returned a category, a severity and a confidence |
+| Status | [x] Pass [ ] Fail [ ] Blocked |
+| Run on | Original VM: n/a Rebuilt machine (WSL2): 2026-12-13 |
 | Notes | |
