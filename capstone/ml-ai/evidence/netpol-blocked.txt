@@ -1,0 +1,38 @@
+# Criterion 4: only web pods can reach ml-infer (2026-12-13 16:58 UTC)
+$ kubectl describe networkpolicy ml-infer-clients
+Name:         ml-infer-clients
+Namespace:    default
+Created on:   2026-12-13 10:57:44 -0600 CST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=ml-infer
+  Allowing ingress traffic:
+    To Port: 5001/TCP
+    From:
+      PodSelector: app=web
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+$ kubectl exec blocked-client -- wget -T 5 -qO- http://ml-infer:9290/health   (blocked-client is not app=web)
+wget: can't connect to remote host (10.43.22.86): Connection refused
+command terminated with exit code 1
+
+exit code: 1
+
+$ kubectl exec deploy/web -- python -c "...urlopen('http://ml-infer:9290/health')..."   (web is app=web, so it is allowed)
+{"model_version":"v1","status":"ok"}
+
+
+$ kubectl port-forward service/ml-infer 19290:9290, then curl http://127.0.0.1:19290/health   (port-forward isn't filtered by NetworkPolicy)
+{"model_version":"v1","status":"ok"}
+
+
+$ curl -s -m 3 http://10.43.22.86:9290/health   (from the VM itself, not from a pod)
+{"model_version":"v1","status":"ok"}
+
+-> traffic from the node itself is not filtered (k3s lets the node through so kubelet health probes work)
+
+$ kubectl get pods -l app=ml-infer   (still Ready, so the kubelet's readiness probe still gets through)
+NAME                        READY   STATUS    RESTARTS   AGE
+ml-infer-856d8c7464-t6lj6   1/1     Running   0          27s

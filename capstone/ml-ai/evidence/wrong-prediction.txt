@@ -1,0 +1,19 @@
+# One wrong prediction (2026-12-13 16:58 UTC)
+From the hard test set (wording the generator never uses). My rules label it:
+  Forklift hydraulics leaking so it got pulled from service,Vehicles,High   (title,category,severity)
+
+Live request to the deployed service, from the VM straight to the ml-infer Service address (10.43.22.86:9290):
+$ curl -s -X POST http://10.43.22.86:9290/predict -H 'Content-Type: application/json' -d '{"title":"Forklift hydraulics leaking so it got pulled from service"}' | jq
+{
+  "advisory": true,
+  "category": "Vehicles",
+  "confidence": {
+    "category": 0.988,
+    "severity": 0.527
+  },
+  "model_version": "v1",
+  "severity": "Low"
+}
+
+What the hard test said about it:
+  'Forklift hydraulics leaking so it got pulled from service': severity said Low (0.53), expected High
